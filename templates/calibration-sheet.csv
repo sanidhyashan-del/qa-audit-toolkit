@@ -1,0 +1,5 @@
+Call ID,Agent,Parameter,Master Score (agreed),Auditor 1 Score,Auditor 2 Score,Auditor 3 Score,Auditor 1 Variance,Auditor 2 Variance,Auditor 3 Variance,Agreed Learning
+SAMPLE-001,Agent A,Overall audit score %,85,80,90,85,-5,5,0,Sample row: replace with your own calls
+SAMPLE-002,Agent B,Overall audit score %,70,70,60,75,0,-10,5,
+,,,,,,,,,,
+How to use,"Pick one call. Every auditor scores it separately. The team then agrees a Master score. Variance = Auditor score minus Master score. Aim for variance within +/-5. Discuss any parameter where auditors disagree and record the learning.",,,,,,,,,
