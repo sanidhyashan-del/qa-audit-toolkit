@@ -8,6 +8,7 @@ Running quality in a contact centre means auditing calls and chats, scoring them
 | File | What it's for |
 |---|---|
 | [templates/qa-audit-scorecard.xlsx](templates/qa-audit-scorecard.xlsx) | **Excel scorecard with automatic scoring**: Y / N / NA dropdowns, fatal-error logic, grades and a self-updating summary (average score, fatal rate, % meeting target, parameter-wise failure %) |
+| [templates/kpi-dashboard.xlsx](templates/kpi-dashboard.xlsx) | **Excel KPI dashboard**: Quality score, FCR, CSAT, NPS and AHT against targets, with month and team filters, a monthly trend, a team comparison and a built-in data check |
 | [templates/call-audit-form.csv](templates/call-audit-form.csv) | A weighted call/chat audit form with fatal and non-fatal parameters |
 | [templates/calibration-sheet.csv](templates/calibration-sheet.csv) | Compare scores from several auditors on the same call and track variance |
 | [templates/rca-5-why.md](templates/rca-5-why.md) | A simple root-cause analysis (5 Whys + DMAIC) template |
@@ -24,18 +25,30 @@ Running quality in a contact centre means auditing calls and chats, scoring them
 - **Summary** tab: updates by itself. Change the target and excellent thresholds to your own.
 - Score = weight earned ÷ weight applicable (NA is left out). Any fatal "N" makes the score 0.
 
+### Using the KPI dashboard
+- **Settings** tab: set your targets (Quality, FCR, CSAT, NPS, AHT), team names and report months.
+- **KPI Log** tab: one row per team per week (or per day). Yellow cells are inputs; grey cells calculate by themselves. Delete the sample rows first.
+- **Dashboard** tab: pick a month and a team. KPI tiles turn green (on target) or red (below target).
+- The **Check** column flags impossible rows, for example more resolved contacts than contacts handled.
+- Averages are weighted: a week with more audits or contacts counts more. AHT is better when lower.
+
 ## Quality basics used here
 - **Fatal parameter**: a critical error (e.g. wrong information, compliance breach). If failed, the audit score becomes 0.
 - **Non-fatal parameter**: scored normally and adds to the total.
 - **Calibration variance**: the gap between an auditor's score and the agreed (master) score. Lower is better; many teams aim for within ±5%.
+- **FCR (First Contact Resolution)**: share of contacts solved the first time, with no repeat contact.
+- **CSAT**: share of survey responses rated 4 or 5 out of 5.
+- **NPS (Net Promoter Score)**: % promoters (9–10) minus % detractors (0–6), from -100 to +100.
+- **AHT (Average Handle Time)**: talk + hold + after-call work per contact.
 
 ## Important
 These templates contain **sample data only**. Never upload real customer, agent or client data to a public repository.
 
 ## Roadmap
 - [x] Excel version with automatic score formulas
-- [ ] Simple KPI dashboard (Quality score, FCR, CSAT/NPS, AHT)
+- [x] Simple KPI dashboard (Quality score, FCR, CSAT/NPS, AHT)
 - [ ] AI prompt pack for call summaries and audit comments
+- [ ] Six Sigma for BPO: a beginner's guide with worked contact-centre examples
 
 ## Contributing
 Ideas, fixes and new templates are welcome. Open an issue or a pull request.
