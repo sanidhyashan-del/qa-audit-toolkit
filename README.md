@@ -9,6 +9,7 @@ Running quality in a contact centre means auditing calls and chats, scoring them
 |---|---|
 | [templates/qa-audit-scorecard.xlsx](templates/qa-audit-scorecard.xlsx) | **Excel scorecard with automatic scoring**: Y / N / NA dropdowns, fatal-error logic, grades and a self-updating summary (average score, fatal rate, % meeting target, parameter-wise failure %) |
 | [templates/kpi-dashboard.xlsx](templates/kpi-dashboard.xlsx) | **Excel KPI dashboard**: Quality score, FCR, CSAT, NPS and AHT against targets, with month and team filters, a monthly trend, a team comparison and a built-in data check |
+| [templates/repeat-call-analysis-toolkit.xlsx](templates/repeat-call-analysis-toolkit.xlsx) | **Excel repeat-call analysis toolkit**: flags repeats automatically (same customer + same reason within a set window), splits them by driver (Advisor / Process / Technology / Customer), with a dashboard of repeat % by reason, LOB, advisor and week, plus a 5-Why RCA sheet and an action tracker |
 | [templates/call-audit-form.csv](templates/call-audit-form.csv) | A weighted call/chat audit form with fatal and non-fatal parameters |
 | [templates/calibration-sheet.csv](templates/calibration-sheet.csv) | Compare scores from several auditors on the same call and track variance |
 | [templates/rca-5-why.md](templates/rca-5-why.md) | A simple root-cause analysis (5 Whys + DMAIC) template |
@@ -44,9 +45,17 @@ Running quality in a contact centre means auditing calls and chats, scoring them
 ## Important
 These templates contain **sample data only**. Never upload real customer, agent or client data to a public repository.
 
+### Using the repeat-call analysis toolkit
+- **Settings** tab: set the repeat window (default 7 days) and your repeat % target.
+- **Call Log** tab: paste one row per call (date and time, masked customer ID, LOB, call reason, advisor, TL, resolved Y/N). The Is Repeat? column fills itself.
+- Tag a **Repeat driver** for every repeat. Rows still needing a tag show "Tag driver".
+- **Dashboard** tab: updates by itself. Change the yellow call-reason, LOB and advisor names to match your data.
+- Use **5-Why RCA** on your top 3 repeat reasons, then log fixes in **Action Tracker** with the before and after repeat %.
+
 ## Roadmap
 - [x] Excel version with automatic score formulas
 - [x] Simple KPI dashboard (Quality score, FCR, CSAT/NPS, AHT)
+- [x] Repeat-call analysis toolkit (repeat flag, driver split, RCA, action tracker)
 - [ ] AI prompt pack for call summaries and audit comments
 - [ ] Six Sigma for BPO: a beginner's guide with worked contact-centre examples
 
