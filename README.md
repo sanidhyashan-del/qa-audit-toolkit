@@ -10,6 +10,7 @@ Running quality in a contact centre means auditing calls and chats, scoring them
 | [templates/qa-audit-scorecard.xlsx](templates/qa-audit-scorecard.xlsx) | **Excel scorecard with automatic scoring**: Y / N / NA dropdowns, fatal-error logic, grades and a self-updating summary (average score, fatal rate, % meeting target, parameter-wise failure %) |
 | [templates/kpi-dashboard.xlsx](templates/kpi-dashboard.xlsx) | **Excel KPI dashboard**: Quality score, FCR, CSAT, NPS and AHT against targets, with month and team filters, a monthly trend, a team comparison and a built-in data check |
 | [templates/repeat-call-analysis-toolkit.xlsx](templates/repeat-call-analysis-toolkit.xlsx) | **Excel repeat-call analysis toolkit**: flags repeats automatically (same customer + same reason within a set window), splits them by driver (Advisor / Process / Technology / Customer), with a dashboard of repeat % by reason, LOB, advisor and week, plus a 5-Why RCA sheet and an action tracker |
+| [templates/dsat-detractor-analysis.xlsx](templates/dsat-detractor-analysis.xlsx) | **Excel DSAT / Detractor analysis**: tag each unhappy survey to one reason, see controllable vs non-controllable, check the call against the comment, and get a dashboard (NPS, CSAT, top 5 root causes, TL and OM view, weekly trend) plus a coaching list of agent-controllable cases |
 | [templates/call-audit-form.csv](templates/call-audit-form.csv) | A weighted call/chat audit form with fatal and non-fatal parameters |
 | [templates/calibration-sheet.csv](templates/calibration-sheet.csv) | Compare scores from several auditors on the same call and track variance |
 | [templates/rca-5-why.md](templates/rca-5-why.md) | A simple root-cause analysis (5 Whys + DMAIC) template |
@@ -52,10 +53,18 @@ These templates contain **sample data only**. Never upload real customer, agent 
 - **Dashboard** tab: updates by itself. Change the yellow call-reason, LOB and advisor names to match your data.
 - Use **5-Why RCA** on your top 3 repeat reasons, then log fixes in **Action Tracker** with the before and after repeat %.
 
+### Using the DSAT / Detractor analysis template
+- **Lists** tab: set your reasons (each linked to one driver: Agent behaviour, Process / policy, Product, Technology), LOBs, TL, OM and agent names.
+- **Survey Log** tab: delete the sample rows and paste one row per survey (NPS 0-10 or CSAT 1-5). For each Detractor / DSAT pick a Reason; the driver and "Controllable?" fill themselves.
+- Listen to the negative calls and pick a verdict. The **Check** column flags rows to fix, for example "Tag reason" or "Re-check tag" when the call and the tag disagree.
+- **Dashboard** tab: pick a month and LOB. Untagged surveys are left out of driver and controllable percentages, and calls not listened to are left out of listening percentages.
+- **Coaching List** tab: only the cases the agent could have changed, grouped by agent. Mark "Coached?" = Y on Survey Log when done.
+
 ## Roadmap
 - [x] Excel version with automatic score formulas
 - [x] Simple KPI dashboard (Quality score, FCR, CSAT/NPS, AHT)
 - [x] Repeat-call analysis toolkit (repeat flag, driver split, RCA, action tracker)
+- [x] DSAT / Detractor analysis (driver tagging, controllable vs non-controllable, coaching list)
 - [ ] AI prompt pack for call summaries and audit comments
 - [ ] Six Sigma for BPO: a beginner's guide with worked contact-centre examples
 
