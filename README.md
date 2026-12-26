@@ -11,6 +11,7 @@ Running quality in a contact centre means auditing calls and chats, scoring them
 | [templates/kpi-dashboard.xlsx](templates/kpi-dashboard.xlsx) | **Excel KPI dashboard**: Quality score, FCR, CSAT, NPS and AHT against targets, with month and team filters, a monthly trend, a team comparison and a built-in data check |
 | [templates/repeat-call-analysis-toolkit.xlsx](templates/repeat-call-analysis-toolkit.xlsx) | **Excel repeat-call analysis toolkit**: flags repeats automatically (same customer + same reason within a set window), splits them by driver (Advisor / Process / Technology / Customer), with a dashboard of repeat % by reason, LOB, advisor and week, plus a 5-Why RCA sheet and an action tracker |
 | [templates/dsat-detractor-analysis.xlsx](templates/dsat-detractor-analysis.xlsx) | **Excel DSAT / Detractor analysis**: tag each unhappy survey to one reason, see controllable vs non-controllable, check the call against the comment, and get a dashboard (NPS, CSAT, top 5 root causes, TL and OM view, weekly trend) plus a coaching list of agent-controllable cases |
+| [templates/detractor-callback-tracker.xlsx](templates/detractor-callback-tracker.xlsx) | **Excel Detractor callback tracker (closing the loop)**: log every Detractor, the callback time, whether the customer was reached and the outcome; flags Open and Overdue cases, and a dashboard shows callback rate, % called within your time target, % reached, % recovered, plus TL and OM views and top reasons |
 | [templates/call-audit-form.csv](templates/call-audit-form.csv) | A weighted call/chat audit form with fatal and non-fatal parameters |
 | [templates/calibration-sheet.csv](templates/calibration-sheet.csv) | Compare scores from several auditors on the same call and track variance |
 | [templates/rca-5-why.md](templates/rca-5-why.md) | A simple root-cause analysis (5 Whys + DMAIC) template |
@@ -60,11 +61,18 @@ These templates contain **sample data only**. Never upload real customer, agent 
 - **Dashboard** tab: pick a month and LOB. Untagged surveys are left out of driver and controllable percentages, and calls not listened to are left out of listening percentages.
 - **Coaching List** tab: only the cases the agent could have changed, grouped by agent. Mark "Coached?" = Y on Survey Log when done.
 
+### Using the Detractor callback tracker
+- **Settings** tab: set your callback time target (default 48 hours), the report "as of" date, and your LOB, reason, TL and OM names.
+- **Callback Log** tab: delete the sample rows and paste one row per Detractor (yellow columns). Add the callback date-time, Reached? (Y/N) and the Outcome when the call is made. Grey columns fill themselves.
+- **Status** shows Open (not called yet, still within target), Overdue (past target), Not reached, Tag outcome or Closed. The **Check** column flags rows to fix.
+- **Dashboard** tab: updates by itself. "% recovered" counts only customers you actually reached; callbacks still pending are left out of "% within target".
+
 ## Roadmap
 - [x] Excel version with automatic score formulas
 - [x] Simple KPI dashboard (Quality score, FCR, CSAT/NPS, AHT)
 - [x] Repeat-call analysis toolkit (repeat flag, driver split, RCA, action tracker)
 - [x] DSAT / Detractor analysis (driver tagging, controllable vs non-controllable, coaching list)
+- [x] Detractor callback tracker (closing the loop: callback time, reach, outcome, TL / OM view)
 - [ ] AI prompt pack for call summaries and audit comments
 - [ ] Six Sigma for BPO: a beginner's guide with worked contact-centre examples
 
